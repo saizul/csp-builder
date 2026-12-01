@@ -22,6 +22,7 @@ A CSP header is one long line that nobody wants to edit, so it collects `'unsafe
   - unquoted keywords such as `self` or `none`
 - Output as a raw value, nginx `add_header`, Apache `Header always set`, Caddy `header`, or an HTML meta tag (skipping directives meta does not support)
 - `lint --links` prints an MDN reference link under each finding (JSON always includes `url`)
+- `merge` combines a base policy with per-page or per-tool additions (files or strings)
 - `--report-only` switches to `Content-Security-Policy-Report-Only`
 
 ## Quick start
@@ -73,7 +74,6 @@ Python 3.11+, no runtime dependencies. Wheels and an sdist are attached to each 
 
 - Fetch and lint a URL's live header (opt-in, `--url`)
 - Trusted Types directives support
-- `merge` command to combine policies
 - Suggest hashes for inline scripts from an HTML file
 - Cloudflare Transform Rule output format
 - Report-To / Reporting-Endpoints header builder

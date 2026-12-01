@@ -22,7 +22,6 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 
 - Fetch and lint a URL's live header (opt-in, `--url`)
 - Trusted Types directives support
-- `merge` command to combine policies
 - Suggest hashes for inline scripts from an HTML file
 - Cloudflare Transform Rule output format
 - Report-To / Reporting-Endpoints header builder

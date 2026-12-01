@@ -57,3 +57,11 @@ def test_missing_file():
 def test_links_flag(capsys):
     main(["lint", "script-src 'unsafe-eval'", "--links"])
     assert "developer.mozilla.org" in capsys.readouterr().out
+
+
+def test_merge_cli(tmp_path, capsys):
+    f = tmp_path / "base.toml"
+    f.write_text('default-src = ["self"]\n')
+    assert main(["merge", str(f), "script-src https://cdn.example.com", "--format", "nginx"]) == 0
+    out = capsys.readouterr().out
+    assert "default-src 'self'; script-src https://cdn.example.com" in out

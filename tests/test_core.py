@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from csp_builder import build, lint, load_policy, parse, render
+from csp_builder import build, lint, load_policy, merge, parse, render
 
 STRONG = (
     "default-src 'self'; script-src 'self' 'nonce-abc123'; object-src 'none'; "
@@ -156,3 +156,12 @@ def test_finding_url():
     assert f.as_dict()["url"] == f.url
     unknown = next(x for x in lint(*parse("foo-src x")) if x.code == "unknown-directive")
     assert unknown.url.endswith("/Content-Security-Policy")
+
+
+def test_merge():
+    base = {"default-src": ["self"], "img-src": ["none"]}
+    extra = {"script-src": ["https://www.googletagmanager.com"], "img-src": ["self", "data:"]}
+    m = merge(base, extra)
+    assert m["img-src"] == ["'self'", "data:"]
+    assert m["script-src"] == ["https://www.googletagmanager.com"]
+    assert build(m).startswith("default-src 'self'")
