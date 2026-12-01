@@ -120,6 +120,26 @@ def parse(value: str) -> tuple[Policy, list[str]]:
     return policy, dups
 
 
+def merge(*policies: Policy) -> Policy:
+    """Union of sources per directive, e.g. a base policy plus a page's analytics needs.
+
+    'none' is dropped when other sources are added to the same directive.
+    """
+    out: Policy = {}
+    for policy in policies:
+        for name, sources in policy.items():
+            key = name.strip().lower()
+            cur = out.setdefault(key, [])
+            for src in sources:
+                q = _quote(src)
+                if q and q not in cur:
+                    cur.append(q)
+    for key, sources in out.items():
+        if "'none'" in sources and len(sources) > 1:
+            out[key] = [x for x in sources if x != "'none'"]
+    return out
+
+
 def load_policy(path: str | Path) -> Policy:
     """Load directives from a .toml or .json file (top-level or under 'directives')."""
     p = Path(path)

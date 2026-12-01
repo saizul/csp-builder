@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core import SEVERITY, build, lint, load_policy, parse, render
+from .core import SEVERITY, build, lint, load_policy, merge, parse, render
 
 
 def _policy_value(arg: str) -> str:
@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--format", choices=["raw", "nginx", "apache", "caddy", "meta"], default="raw")
     b.add_argument("--report-only", action="store_true")
     b.add_argument("--no-lint", action="store_true")
+    mg = sub.add_parser("merge", help="merge policy files or strings into one header")
+    mg.add_argument("policies", nargs="+")
+    mg.add_argument("--format", choices=["raw", "nginx", "apache", "caddy", "meta"], default="raw")
     li = sub.add_parser("lint", help="lint a policy string, file or stdin")
     li.add_argument("policy")
     li.add_argument("--format", choices=["text", "json"], default="text")
@@ -43,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
                 for f in lint(*parse(value)):
                     if f.severity in ("high", "medium"):
                         print(f"warning: {f.severity}: {f.directive}: {f.message}", file=sys.stderr)
+            return 0
+        if args.cmd == "merge":
+            merged = merge(*(parse(_policy_value(p))[0] for p in args.policies))
+            print(render(build(merged), args.format))
             return 0
         value = _policy_value(args.policy)
         findings = lint(*parse(value))
