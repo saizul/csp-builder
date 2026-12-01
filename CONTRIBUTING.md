@@ -25,6 +25,5 @@ All four must pass; CI runs them on Python 3.11, 3.12 and 3.13. Tests never touc
 - `merge` command to combine policies
 - Suggest hashes for inline scripts from an HTML file
 - Cloudflare Transform Rule output format
-- Explain each finding with an MDN link in text mode
 - Report-To / Reporting-Endpoints header builder
 - pre-commit hook

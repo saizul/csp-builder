@@ -52,3 +52,8 @@ def test_lint_stdin(monkeypatch, capsys):
 
 def test_missing_file():
     assert main(["build", "nope.toml"]) == 2
+
+
+def test_links_flag(capsys):
+    main(["lint", "script-src 'unsafe-eval'", "--links"])
+    assert "developer.mozilla.org" in capsys.readouterr().out

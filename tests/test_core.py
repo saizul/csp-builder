@@ -148,3 +148,11 @@ def test_load_invalid(tmp_path):
     j.write_text(json.dumps({"directives": {"img-src": [1, 2]}}))
     with pytest.raises(ValueError):
         load_policy(j)
+
+
+def test_finding_url():
+    f = next(x for x in lint(*parse("script-src 'unsafe-inline'")) if x.code == "unsafe-inline")
+    assert f.url.endswith("/Content-Security-Policy/script-src")
+    assert f.as_dict()["url"] == f.url
+    unknown = next(x for x in lint(*parse("foo-src x")) if x.code == "unknown-directive")
+    assert unknown.url.endswith("/Content-Security-Policy")

@@ -70,8 +70,14 @@ class Finding:
     code: str
     message: str
 
+    @property
+    def url(self) -> str:
+        """MDN reference page for the directive."""
+        base = "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+        return f"{base}/{self.directive}" if self.directive in FETCH | OTHER else base
+
     def as_dict(self) -> dict[str, str]:
-        return asdict(self)
+        return {**asdict(self), "url": self.url}
 
 
 def _quote(src: str) -> str:

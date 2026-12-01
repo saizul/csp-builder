@@ -33,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     li.add_argument("policy")
     li.add_argument("--format", choices=["text", "json"], default="text")
     li.add_argument("--fail-on", choices=["high", "medium", "low"], default="high")
+    li.add_argument("--links", action="store_true", help="show an MDN link per finding")
     args = ap.parse_args(argv)
     try:
         if args.cmd == "build":
@@ -53,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for f in findings:
             print(f"{f.severity:<6} {f.directive:<16} {f.message} [{f.code}]")
+            if args.links:
+                print(f"       {f.url}")
         if not findings:
             print("no findings")
     limit = SEVERITY[args.fail_on]
